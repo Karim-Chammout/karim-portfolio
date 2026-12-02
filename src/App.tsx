@@ -6,7 +6,7 @@ import { BrowserRouter as Router } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-import { Loader } from './components/Loader';
+import { Loader } from './components';
 import Main from './containers/Main';
 import { ThemeContext } from './globals/context';
 import { globalStyles } from './globals/global';

@@ -6,8 +6,6 @@ import { Post } from '../../types';
 import { HighlightedText, Link } from '../Post.style';
 import IFramePreview from './IFramePreview';
 
-// prism-react-renderer only ships a fixed set of grammars. Unknown languages
-// fall back to plain markup so a post can never crash the page at render time.
 const normalizeLanguage = (language?: string): Language => {
   const requested = (language || '').trim().toLowerCase();
 

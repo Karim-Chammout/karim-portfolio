@@ -1,9 +1,8 @@
 import { useQuery } from '@tanstack/react-query';
-import { Seo, TagPill } from 'components';
+import { Loader, Seo, TagPill } from 'components';
 import { posts as postsContent, site } from 'content/siteContent';
 import { useState } from 'react';
 
-import { Loader } from '../../components/Loader';
 import { formatMonthDay, getYear } from '../../utils/formatDate';
 import NotFound from '../notFound';
 import {

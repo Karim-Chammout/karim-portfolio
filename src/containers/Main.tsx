@@ -1,12 +1,7 @@
-import { lazy } from 'react';
+import { Home, NotFound, Post, Posts } from 'pages';
 import { Route, Routes } from 'react-router-dom';
 
 import PageTemplate from './PageTemplate';
-
-const Home = lazy(() => import('../pages/home/Home'));
-const Posts = lazy(() => import('../pages/posts'));
-const Post = lazy(() => import('../pages/posts/Post'));
-const NotFound = lazy(() => import('../pages/notFound'));
 
 const Main = () => {
   return (

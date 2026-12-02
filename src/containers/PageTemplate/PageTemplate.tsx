@@ -1,7 +1,6 @@
 import { ReactNode, Suspense } from 'react';
 
-import { Container, Footer, Navbar, ScrollToTop, TopButton } from '../../components';
-import { Loader } from '../../components/Loader';
+import { Container, Footer, Loader, Navbar, ScrollToTop, TopButton } from '../../components';
 import { Main, SkipLink } from './PageTemplate.style';
 
 const PageTemplate = ({ children }: { children: ReactNode }) => {

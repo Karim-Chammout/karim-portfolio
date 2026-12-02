@@ -7,8 +7,8 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('currentTheme');
-          var theme =
+          const saved = localStorage.getItem('currentTheme');
+          const theme =
             saved ||
             (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
           document.documentElement.style.colorScheme = theme;

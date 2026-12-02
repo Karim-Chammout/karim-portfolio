@@ -1,7 +1,7 @@
 import emailjs from '@emailjs/browser';
 import { PortableText, PortableTextReactComponents } from '@portabletext/react';
 import { useQuery } from '@tanstack/react-query';
-import { Seo, TagPill } from 'components';
+import { Button, Loader, Seo, TagPill } from 'components';
 import { post as postCopy, site } from 'content/siteContent';
 import { useState } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
@@ -9,8 +9,6 @@ import { useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import sanityClient, { imgUrlFor } from '../../../client';
-import { Button } from '../../../components';
-import { Loader } from '../../../components/Loader';
 import { formatDate } from '../../../utils/formatDate';
 import { isValidEmail } from '../../../utils/isValidEmail';
 import NotFound from '../../notFound';
