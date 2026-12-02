@@ -21,13 +21,10 @@ export const Wrapper = styled('button')(
     border-radius: ${theme?.radiusPill ?? '999px'};
     box-shadow: ${theme?.shadowSm};
     cursor: pointer;
-    opacity: 0.8;
-    visibility: visible;
-    transform: translateY(0);
-    transition:
-      opacity 0.2s ease,
-      transform 0.2s ease,
-      background-color 0.2s ease;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(0.5rem);
     transition:
       opacity 0.2s ease,
       transform 0.2s ease,
@@ -37,6 +34,7 @@ export const Wrapper = styled('button')(
     &[data-visible='true'] {
       opacity: 1;
       visibility: visible;
+      pointer-events: auto;
       transform: translateY(0);
     }
 

@@ -11,7 +11,7 @@ export const Wrapper = styled('footer')(
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
     margin-top: 4rem;
-    padding: 2rem 0;
+    padding: 2rem 0 5rem;
     border-top: 1px solid ${theme?.border};
     font-size: 0.9rem;
   `

@@ -45,11 +45,6 @@ export const H1 = styled('h1')(
     font-size: clamp(1.9rem, 5vw, 2.5rem);
     color: ${theme?.text};
     margin-bottom: 1rem;
-    text-align: center;
-
-    @media (min-width: 600px) {
-      text-align: left;
-    }
   `
 );
 
@@ -57,11 +52,6 @@ export const Text = styled('p')(
   ({ theme }: { theme?: ThemeType }) => css`
     color: ${theme?.text};
     margin-bottom: 1.1rem;
-    text-align: center;
-
-    @media (min-width: 600px) {
-      text-align: left;
-    }
   `
 );
 

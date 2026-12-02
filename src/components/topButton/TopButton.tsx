@@ -3,12 +3,14 @@ import { useEffect, useState } from 'react';
 import ArrowUp from './ArrowUp';
 import { Wrapper } from './TopButton.style';
 
+const SCROLL_THRESHOLD = 300;
+
 const TopButton = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const scrollListener = () => {
-      setVisible(window.scrollY > 350);
+      setVisible(window.scrollY > SCROLL_THRESHOLD);
     };
 
     window.addEventListener('scroll', scrollListener, { passive: true });
