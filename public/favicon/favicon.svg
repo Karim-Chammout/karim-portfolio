@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Karim Chammout">
+  <style>
+    .tile { fill: #fbd90c; }
+    .mark { fill: #000000; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #0f0d0c; stroke: #2c2b2a; stroke-width: 2; }
+      .mark { fill: #fbd90c; }
+    }
+  </style>
+  <rect class="tile" x="1" y="1" width="98" height="98" rx="23" />
+  <g class="mark" transform="translate(21.16,80) scale(0.08596,-0.08596)">
+    <path d="M280 291 218 204V0H68V698H218V406H226L302 522L425 698H593L384 403L603 0H434Z" />
+  </g>
+</svg>
