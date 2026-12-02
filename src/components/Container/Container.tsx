@@ -1,26 +1,17 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 
+import { ThemeType } from '../../theme';
+
 export const Container = styled('div')(
-  css`
+  ({ theme }: { theme?: ThemeType }) => css`
+    width: 100%;
     margin: 0 auto;
-    padding: 0 15px;
-    max-width: 100%;
+    padding: 0 1.25rem;
+    max-width: ${theme?.maxWidth ?? '1170px'};
 
-    @media screen and (min-width: 768px) {
-      max-width: 738px;
-    }
-
-    @media screen and (min-width: 990px) {
-      max-width: 960px;
-    }
-
-    @media screen and (min-width: 1200px) {
-      max-width: 1170px;
-    }
-
-    @media screen and (min-width: 1400px) {
-      max-width: 1370px;
+    @media (max-width: 768px) {
+      padding: 0 1rem;
     }
   `
 );

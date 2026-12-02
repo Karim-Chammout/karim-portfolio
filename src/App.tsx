@@ -6,7 +6,7 @@ import { BrowserRouter as Router } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
-import { Spinner } from './components/Spinner';
+import { Loader } from './components';
 import Main from './containers/Main';
 import { ThemeContext } from './globals/context';
 import { globalStyles } from './globals/global';
@@ -20,7 +20,7 @@ const App = () => {
   return (
     <ThemeProvider theme={selectedTheme === 'light' ? lightTheme : darkTheme}>
       <Global styles={globalStyles(selectedTheme)} />
-      <Suspense fallback={<Spinner />}>
+      <Suspense fallback={<Loader />}>
         <QueryClientProvider client={client}>
           <ToastContainer
             position="top-right"
@@ -33,7 +33,7 @@ const App = () => {
           <Router>
             <Main />
           </Router>
-          <ReactQueryDevtools initialIsOpen={false} />
+          {import.meta.env.DEV && <ReactQueryDevtools initialIsOpen={false} />}
         </QueryClientProvider>
       </Suspense>
     </ThemeProvider>

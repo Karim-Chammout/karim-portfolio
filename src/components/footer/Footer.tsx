@@ -1,21 +1,23 @@
-import { Fade } from 'react-awesome-reveal';
+import { footer, site } from 'content/siteContent';
+import { Link } from 'react-router-dom';
 
-import { Name, Text, Wrapper } from './Footer.style';
+import { Links, SocialLink, Text, Wrapper } from './Footer.style';
 
 const Footer = () => {
-  const currentDate = new Date().getFullYear();
-
   return (
     <Wrapper>
-      <Fade>
-        <Text>
-          Made with <span role="img">☕ & ❤️</span> by{' '}
-          <Name onClick={() => window.open('https://github.com/Karim-Chammout', '_blank')}>
-            Karim Chammout
-          </Name>
-        </Text>
-        <Text>Copyright © {currentDate}</Text>
-      </Fade>
+      <Text>
+        <Link to="/" style={{ textDecoration: 'none', color: 'inherit' }}>
+          {footer.copyright(new Date().getFullYear())}
+        </Link>
+      </Text>
+      <Links>
+        {site.socialLinks.map((link) => (
+          <SocialLink key={link.name} href={link.href} target="_blank" rel="noopener noreferrer">
+            {link.name}
+          </SocialLink>
+        ))}
+      </Links>
     </Wrapper>
   );
 };

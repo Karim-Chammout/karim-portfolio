@@ -1,62 +1,122 @@
-import { Helmet } from 'react-helmet';
+import { seo, site } from 'content/siteContent';
+import { useEffect } from 'react';
 
-const Seo = () => {
-  return (
-    <Helmet>
-      <title>Karim Chammout</title>
-      {/* <!-- Primary Meta Tags --> */}
-      <meta name="title" content="Karim Chammout" />
-      <meta
-        name="description"
-        content="I'm a Front-end developer who's writing code and moving pixels in the www. I'm looking for learning new things and new experiences in this vast world of creativity."
-      />
-      <meta
-        name="keywords"
-        content="Karim Chammout, karim dev, karim-dev, karim, developer, karim developer"
-      />
-      <meta name="robots" content="index, follow" />
-      <meta httpEquiv="Content-Type" content="text/html; charset=utf-8" />
-      <meta name="language" content="English" />
+type JsonLd = Record<string, unknown> | ReadonlyArray<Record<string, unknown>>;
 
-      {/* <!-- Open Graph / Facebook --> */}
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content="https://karim-dev.com/" />
-      <meta property="og:title" content="Karim Chammout" />
-      <meta
-        property="og:description"
-        content="I'm a Front-end developer who's writing code and moving pixels in the www. I'm looking for learning new things and new experiences in this vast world of creativity."
-      />
-      <meta property="og:image" content="favicon/android-chrome-512x512.png" />
+type SeoProps = {
+  title?: string;
+  description?: string;
+  image?: string;
+  imageAlt?: string;
+  path?: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  noIndex?: boolean;
+  jsonLd?: JsonLd;
+};
 
-      {/* <!-- Twitter --> */}
-      <meta property="twitter:card" content="favicon/favicon/ms-icon-310x310.png" />
-      <meta property="twitter:url" content="https://karim-dev.com/" />
-      <meta property="twitter:title" content="Karim Chammout" />
-      <meta
-        property="twitter:description"
-        content="I'm a Front-end developer who's writing code and moving pixels in the www. I'm looking for learning new things and new experiences in this vast world of creativity."
-      />
-      <meta property="twitter:image" content="favicon/android-chrome-512x512.png" />
+const setMeta = (
+  key: string,
+  content: string | undefined,
+  attribute: 'name' | 'property' = 'name'
+) => {
+  const selector = `meta[${attribute}="${key}"]`;
+  const existing = document.head.querySelector<HTMLMetaElement>(selector);
 
-      <link rel="apple-touch-icon" sizes="57x57" href="favicon/apple-icon-57x57.png" />
-      <link rel="apple-touch-icon" sizes="60x60" href="favicon/apple-icon-60x60.png" />
-      <link rel="apple-touch-icon" sizes="72x72" href="favicon/apple-icon-72x72.png" />
-      <link rel="apple-touch-icon" sizes="76x76" href="favicon/apple-icon-76x76.png" />
-      <link rel="apple-touch-icon" sizes="114x114" href="favicon/apple-icon-114x114.png" />
-      <link rel="apple-touch-icon" sizes="120x120" href="favicon/apple-icon-120x120.png" />
-      <link rel="apple-touch-icon" sizes="144x144" href="favicon/apple-icon-144x144.png" />
-      <link rel="apple-touch-icon" sizes="152x152" href="favicon/apple-icon-152x152.png" />
-      <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-icon-180x180.png" />
-      <link rel="icon" type="image/png" sizes="192x192" href="favicon/android-icon-192x192.png" />
-      <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png" />
-      <link rel="icon" type="image/png" sizes="96x96" href="favicon/favicon-96x96.png" />
-      <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png" />
-      <link rel="manifest" href="favicon/manifest.json" />
-      <meta name="msapplication-TileColor" content="#ffffff" />
-      <meta name="msapplication-TileImage" content="favicon/ms-icon-144x144.png" />
-      <meta name="theme-color" content="#ffffff" />
-    </Helmet>
-  );
+  if (!content) {
+    existing?.remove();
+
+    return;
+  }
+
+  const element = existing ?? document.createElement('meta');
+
+  if (!existing) {
+    element.setAttribute(attribute, key);
+    document.head.appendChild(element);
+  }
+
+  element.setAttribute('content', content);
+};
+
+const setCanonical = (href: string | undefined) => {
+  const existing = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+
+  if (!href) {
+    existing?.remove();
+
+    return;
+  }
+
+  const element = existing ?? document.createElement('link');
+
+  if (!existing) {
+    element.rel = 'canonical';
+    document.head.appendChild(element);
+  }
+
+  element.href = href;
+};
+
+const Seo = ({
+  title = seo.defaultTitle,
+  description = seo.defaultDescription,
+  image = seo.defaultImage,
+  imageAlt = 'Karim Chammout, full-stack developer in Berlin',
+  path = '/',
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  noIndex = false,
+  jsonLd,
+}: SeoProps) => {
+  const url = `${seo.siteUrl.replace(/\/$/, '')}${path}`;
+  const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : undefined;
+
+  useEffect(() => {
+    document.title = title;
+
+    setMeta('description', description);
+    setMeta('robots', noIndex ? 'noindex, nofollow' : 'index, follow');
+
+    setMeta('og:type', type, 'property');
+    setMeta('og:site_name', site.name, 'property');
+    setMeta('og:locale', 'en_US', 'property');
+    setMeta('og:title', title, 'property');
+    setMeta('og:description', description, 'property');
+    setMeta('og:url', url, 'property');
+    setMeta('og:image', image, 'property');
+    setMeta('og:image:alt', imageAlt, 'property');
+    setMeta('article:published_time', type === 'article' ? publishedTime : undefined, 'property');
+    setMeta('article:modified_time', type === 'article' ? modifiedTime : undefined, 'property');
+
+    setMeta('twitter:card', 'summary_large_image');
+    setMeta('twitter:site', seo.twitterHandle);
+    setMeta('twitter:creator', seo.twitterHandle);
+    setMeta('twitter:title', title);
+    setMeta('twitter:description', description);
+    setMeta('twitter:image', image);
+    setMeta('twitter:image:alt', imageAlt);
+
+    setCanonical(noIndex ? undefined : url);
+  }, [description, image, imageAlt, modifiedTime, noIndex, publishedTime, title, type, url]);
+
+  useEffect(() => {
+    if (!jsonLdString) {
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.dataset.seo = 'json-ld';
+    script.text = jsonLdString;
+    document.head.appendChild(script);
+
+    return () => script.remove();
+  }, [jsonLdString]);
+
+  return null;
 };
 
 export default Seo;

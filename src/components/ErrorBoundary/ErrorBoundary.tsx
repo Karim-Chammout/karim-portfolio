@@ -1,7 +1,59 @@
-import { Component, ReactNode } from 'react';
+import { ThemeProvider } from '@emotion/react';
+import { errorPage, site } from 'content/siteContent';
+import { ThemeContext } from 'globals/context';
+import { Component, ReactNode, useContext, useEffect } from 'react';
 
-import Button from '../button';
-import { Content, Wrapper } from './ErrorBoundary.style';
+import { darkTheme, lightTheme } from '../../theme';
+import {
+  Actions,
+  Content,
+  HomeLink,
+  Label,
+  ReloadButton,
+  Text,
+  Title,
+  Wrapper,
+} from './ErrorBoundary.style';
+
+const ErrorFallback = () => {
+  const { selectedTheme } = useContext(ThemeContext);
+  const theme = selectedTheme === 'light' ? lightTheme : darkTheme;
+
+  useEffect(() => {
+    const { body, documentElement } = document;
+    const previousBodyOverflow = body.style.overflow;
+    const previousRootOverflow = documentElement.style.overflow;
+    const previousTitle = document.title;
+
+    body.style.overflow = 'hidden';
+    documentElement.style.overflow = 'hidden';
+    document.title = `${errorPage.title} · ${site.name}`;
+
+    return () => {
+      body.style.overflow = previousBodyOverflow;
+      documentElement.style.overflow = previousRootOverflow;
+      document.title = previousTitle;
+    };
+  }, []);
+
+  return (
+    <ThemeProvider theme={theme}>
+      <Wrapper>
+        <Content>
+          <Label>{errorPage.label}</Label>
+          <Title>{errorPage.title}</Title>
+          <Text>{errorPage.description}</Text>
+          <Actions>
+            <ReloadButton type="button" onClick={() => window.location.reload()}>
+              {errorPage.reload}
+            </ReloadButton>
+            <HomeLink href="/">{errorPage.home}</HomeLink>
+          </Actions>
+        </Content>
+      </Wrapper>
+    </ThemeProvider>
+  );
+};
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -26,14 +78,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     const { children } = this.props;
 
     if (hasError) {
-      return (
-        <Wrapper>
-          <Content>
-            <h1>Oh no! Something went wrong trying to load this page.</h1>
-            <Button text="Reload" onClick={() => window.location.reload()} />
-          </Content>
-        </Wrapper>
-      );
+      return <ErrorFallback />;
     }
 
     return children;

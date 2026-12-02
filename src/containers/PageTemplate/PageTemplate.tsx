@@ -1,27 +1,24 @@
 import { ReactNode, Suspense } from 'react';
-import { useLocation } from 'react-router-dom';
 
-import { Container, Footer, Navbar, Seo, TopButton } from '../../components';
-import { Spinner } from '../../components/Spinner';
+import { Container, Footer, Loader, Navbar, ScrollToTop, TopButton } from '../../components';
+import { Main, SkipLink } from './PageTemplate.style';
 
 const PageTemplate = ({ children }: { children: ReactNode }) => {
-  const location = useLocation();
-  const isSplash = location.pathname === '/' || location.pathname === '/splash';
-
-  if (isSplash) {
-    return <div>{children}</div>;
-  }
-
   return (
-    <Container>
-      <Seo />
+    <>
+      <ScrollToTop />
+      <SkipLink href="#main-content">Skip to content</SkipLink>
       <Navbar />
-      <Suspense fallback={<Spinner />}>
-        <main>{children}</main>
-      </Suspense>
+      <Container>
+        <Suspense fallback={<Loader />}>
+          <Main id="main-content" tabIndex={-1}>
+            {children}
+          </Main>
+        </Suspense>
+        <Footer />
+      </Container>
       <TopButton />
-      <Footer />
-    </Container>
+    </>
   );
 };
 
