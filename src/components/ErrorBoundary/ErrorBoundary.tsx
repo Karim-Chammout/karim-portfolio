@@ -23,35 +23,35 @@ const ErrorFallback = () => {
     const { body, documentElement } = document;
     const previousBodyOverflow = body.style.overflow;
     const previousRootOverflow = documentElement.style.overflow;
+    const previousTitle = document.title;
 
     body.style.overflow = 'hidden';
     documentElement.style.overflow = 'hidden';
+    document.title = `${errorPage.title} · ${site.name}`;
 
     return () => {
       body.style.overflow = previousBodyOverflow;
       documentElement.style.overflow = previousRootOverflow;
+      document.title = previousTitle;
     };
   }, []);
 
   return (
-    <>
-      <title>{`${errorPage.title} · ${site.name}`}</title>
-      <ThemeProvider theme={theme}>
-        <Wrapper>
-          <Content>
-            <Label>{errorPage.label}</Label>
-            <Title>{errorPage.title}</Title>
-            <Text>{errorPage.description}</Text>
-            <Actions>
-              <ReloadButton type="button" onClick={() => window.location.reload()}>
-                {errorPage.reload}
-              </ReloadButton>
-              <HomeLink href="/">{errorPage.home}</HomeLink>
-            </Actions>
-          </Content>
-        </Wrapper>
-      </ThemeProvider>
-    </>
+    <ThemeProvider theme={theme}>
+      <Wrapper>
+        <Content>
+          <Label>{errorPage.label}</Label>
+          <Title>{errorPage.title}</Title>
+          <Text>{errorPage.description}</Text>
+          <Actions>
+            <ReloadButton type="button" onClick={() => window.location.reload()}>
+              {errorPage.reload}
+            </ReloadButton>
+            <HomeLink href="/">{errorPage.home}</HomeLink>
+          </Actions>
+        </Content>
+      </Wrapper>
+    </ThemeProvider>
   );
 };
 

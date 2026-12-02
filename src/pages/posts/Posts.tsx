@@ -49,8 +49,21 @@ const Posts = () => {
     queryFn: fetchAllPosts,
   });
 
+  const seo = (
+    <Seo
+      title={`${postsContent.title} · ${site.name}`}
+      description={postsContent.description}
+      path="/posts"
+    />
+  );
+
   if (isPending) {
-    return <Loader />;
+    return (
+      <>
+        {seo}
+        <Loader />
+      </>
+    );
   }
 
   if (isError || !data) {
@@ -93,7 +106,7 @@ const Posts = () => {
 
   return (
     <>
-      <Seo title={`${postsContent.title} · ${site.name}`} description={postsContent.description} />
+      {seo}
       <Page>
         <H1>{postsContent.title}</H1>
         <Description>{postsContent.description}</Description>

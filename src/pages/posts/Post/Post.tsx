@@ -2,7 +2,7 @@ import emailjs from '@emailjs/browser';
 import { PortableText, PortableTextReactComponents } from '@portabletext/react';
 import { useQuery } from '@tanstack/react-query';
 import { Button, Loader, Seo, TagPill } from 'components';
-import { post as postCopy, site } from 'content/siteContent';
+import { post as postCopy, seo, site } from 'content/siteContent';
 import { useState } from 'react';
 import { SubmitHandler, useForm } from 'react-hook-form';
 import { useParams } from 'react-router-dom';
@@ -66,7 +66,12 @@ const Post = () => {
   });
 
   if (isPending) {
-    return <Loader />;
+    return (
+      <>
+        <Seo path={`/posts/${slug}`} type="article" />
+        <Loader />
+      </>
+    );
   }
 
   if (isError || !postData) {
@@ -89,6 +94,24 @@ const Post = () => {
 
   const publishedDate = publishedAt ?? _createdAt;
   const imageUrl = mainImage ? imgUrlFor(mainImage).width(1600).auto('format').url() : undefined;
+  const socialImageUrl = mainImage
+    ? imgUrlFor(mainImage).width(1200).height(630).fit('max').auto('format').url()
+    : undefined;
+  const postUrl = `${seo.siteUrl}posts/${slug}`;
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    image: socialImageUrl ? [socialImageUrl] : undefined,
+    datePublished: publishedDate,
+    dateModified: _updatedAt,
+    author: { '@type': 'Person', name: author.name, url: seo.siteUrl },
+    publisher: { '@type': 'Person', name: site.name, url: seo.siteUrl },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+    url: postUrl,
+  };
 
   const onSubmit: SubmitHandler<FormInputType> = async (data) => {
     const { name, email, comment } = data;
@@ -151,7 +174,17 @@ const Post = () => {
 
   return (
     <>
-      <Seo title={`${title} · ${site.name}`} description={description} image={imageUrl} />
+      <Seo
+        title={`${title} · ${site.name}`}
+        description={description}
+        image={socialImageUrl}
+        imageAlt={title}
+        path={`/posts/${slug}`}
+        type="article"
+        publishedTime={publishedDate}
+        modifiedTime={_updatedAt}
+        jsonLd={jsonLd}
+      />
       <Article>
         <Header>
           <Title>{title}</Title>

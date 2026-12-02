@@ -117,8 +117,8 @@ export const seo = {
   defaultTitle: 'Karim Chammout · Full-stack Developer',
   defaultDescription:
     "I'm a full-stack developer based in Berlin. I write about TypeScript, React, Node.js, GraphQL, PostgreSQL, PHP, Laravel, Docker, and building software from database to UI.",
-  defaultImage: 'https://karim-dev.com/favicon/android-chrome-512x512.png',
-  siteUrl: 'https://karim-dev.com/',
+  defaultImage: 'https://www.karim-dev.com/og.png',
+  siteUrl: 'https://www.karim-dev.com/',
   twitterHandle: '@karim_chammout',
 } as const;
 

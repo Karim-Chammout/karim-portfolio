@@ -1,5 +1,5 @@
 import { Seo } from 'components';
-import { home, site } from 'content/siteContent';
+import { home, seo, site } from 'content/siteContent';
 
 import profileImg from '../../assets/images/profileImg.jpg';
 import {
@@ -23,10 +23,45 @@ import {
   Text,
 } from './Home.style';
 
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    url: seo.siteUrl,
+    image: `${seo.siteUrl}og.png`,
+    jobTitle: site.role,
+    description: home.intro,
+    email: `mailto:${site.email}`,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: site.location.city,
+      addressCountry: 'DE',
+    },
+    sameAs: site.socialLinks.map((link) => link.href),
+    knowsAbout: [
+      'TypeScript',
+      'React',
+      'Node.js',
+      'GraphQL',
+      'PostgreSQL',
+      'PHP',
+      'Laravel',
+      'Docker',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: seo.siteUrl,
+  },
+];
+
 const Home = () => {
   return (
     <>
-      <Seo />
+      <Seo path="/" jsonLd={jsonLd} />
       <Page>
         <Intro>
           <IntroText>
