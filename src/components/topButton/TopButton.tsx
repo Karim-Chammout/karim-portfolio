@@ -1,38 +1,36 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
 
 import ArrowUp from './ArrowUp';
 import { Wrapper } from './TopButton.style';
 
-const scrollToTop = () => {
-  window.scrollTo({
-    top: 0,
-    behavior: 'smooth',
-  });
-};
-
 const TopButton = () => {
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const scrollListener = () => {
-      if (scrollRef.current) {
-        if (window.scrollY > 350) {
-          scrollRef.current.style.visibility = 'visible';
-        } else {
-          scrollRef.current.style.visibility = 'hidden';
-        }
-      }
+      setVisible(window.scrollY > 350);
     };
 
-    window.addEventListener('scroll', scrollListener);
+    window.addEventListener('scroll', scrollListener, { passive: true });
+    scrollListener();
 
     return () => {
       window.removeEventListener('scroll', scrollListener);
     };
   }, []);
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <Wrapper onClick={scrollToTop} ref={scrollRef} title="Go up">
+    <Wrapper
+      type="button"
+      aria-label="Scroll back to top"
+      data-visible={visible}
+      onClick={scrollToTop}
+      title="Go up"
+    >
       <ArrowUp />
     </Wrapper>
   );

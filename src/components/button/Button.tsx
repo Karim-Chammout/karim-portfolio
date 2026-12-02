@@ -1,4 +1,4 @@
-import { LinkButton, StyledButton } from './Button.style';
+import { ButtonVariant, LinkButton, StyledButton } from './Button.style';
 
 const Button = ({
   text,
@@ -6,25 +6,29 @@ const Button = ({
   newTab,
   onClick,
   disabled = false,
+  variant = 'primary',
+  type = 'button',
 }: {
   text: string;
   href?: string;
   newTab?: boolean;
   onClick?: (() => Promise<void>) | (() => void);
   disabled?: boolean;
+  variant?: ButtonVariant;
+  type?: 'button' | 'submit';
 }) => {
-  if (onClick) {
+  if (href) {
     return (
-      <StyledButton disabled={disabled} onClick={onClick}>
+      <LinkButton href={href} target={newTab ? '_blank' : '_self'} variant={variant}>
         {text}
-      </StyledButton>
+      </LinkButton>
     );
   }
 
   return (
-    <LinkButton href={href} target={newTab ? '_blank' : '_self'}>
+    <StyledButton disabled={disabled} onClick={onClick} variant={variant} type={type}>
       {text}
-    </LinkButton>
+    </StyledButton>
   );
 };
 

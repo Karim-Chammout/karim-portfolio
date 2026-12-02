@@ -1,8 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="alternate icon" href="/favicon/favicon.ico" sizes="any" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('currentTheme');
+          var theme =
+            saved ||
+            (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.style.colorScheme = theme;
+          document.documentElement.style.backgroundColor =
+            theme === 'light' ? '#fdfdfd' : '#0f0d0c';
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

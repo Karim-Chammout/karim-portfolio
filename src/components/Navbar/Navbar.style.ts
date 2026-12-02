@@ -4,155 +4,94 @@ import { NavLink } from 'react-router-dom';
 
 import { ThemeType } from '../../theme';
 
+export const NavSurface = styled('div')(
+  ({ theme }: { theme?: ThemeType }) => css`
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: ${theme?.headerBg ?? theme?.body};
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid ${theme?.border};
+  `
+);
+
 export const Nav = styled('nav')(
   ({ theme }: { theme?: ThemeType }) => css`
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 20px 0;
-    margin-bottom: 50px;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: ${theme?.maxWidth ?? '46rem'};
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
 
-    .menu-btn {
-      display: none;
-    }
-
-    .menu-icon {
-      cursor: pointer;
-      padding: 28px 20px;
-      position: absolute;
-      right: 0;
-      margin-top: -15px;
-      display: none;
-      user-select: none;
-
-      /* Hacky solution for the hamburger icon for now */
-      @media (max-width: 320px) {
-        position: relative;
-        margin-top: 10px;
-      }
-    }
-
-    .navicon {
-      background: ${theme?.text};
-      display: block;
-      height: 2px;
-      position: relative;
-      transition: background 0.2s ease-out;
-      width: 18px;
-      &:before,
-      &:after {
-        background: ${theme?.text};
-        content: '';
-        display: block;
-        height: 100%;
-        width: 100%;
-        position: absolute;
-        transition: all 0.2s ease-out;
-      }
-      &:before {
-        top: 5px;
-      }
-      &:after {
-        top: -5px;
-      }
-    }
-
-    .menu-btn:checked ~ ul {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      min-height: 275px;
-    }
-
-    .menu-btn:checked ~ .menu-icon .navicon {
-      background: transparent;
-    }
-
-    .menu-btn:checked ~ .menu-icon .navicon:before {
-      transform: rotate(-45deg);
-      top: 0;
-    }
-
-    .menu-btn:checked ~ .menu-icon .navicon:after {
-      transform: rotate(45deg);
-      top: 0;
-    }
-
-    .nav-link {
-      text-decoration: none;
-      display: block;
-      padding: 20px;
-      box-sizing: border-box;
-      color: ${theme?.text};
-
-      &:hover {
-        background: ${theme?.highlight};
-        color: ${theme?.textHover};
-      }
-    }
-
-    @media (max-width: 768px) {
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: space-between;
-      .menu-icon {
-        display: flex;
-      }
+    @media (max-width: 480px) {
+      padding: 0.9rem 1rem;
     }
   `
 );
 
-export const NavList = styled('ul')(
-  css`
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    transition: max-height 0.2s ease-out;
-
-    @media (max-width: 768px) {
-      display: none;
-    }
-  `
-);
-
-export const NavItem = styled('li')(
-  css`
-    list-style: none;
-    font-size: 18px;
-
-    @media (max-width: 768px) {
-      font-size: 16px;
-    }
-  `
-);
-
-export const Logo = styled(NavLink)(
+export const ClockLink = styled(NavLink)(
   ({ theme }: { theme?: ThemeType }) => css`
-    display: block;
-    min-width: 280px;
-    text-decoration: none;
-    font-size: 1.75em;
-    font-weight: bold;
-    font-style: italic;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
     color: ${theme?.text};
+    text-decoration: none;
+    white-space: nowrap;
 
-    @media (max-width: 768px) {
-      font-size: 1.5em;
+    &:hover {
+      text-decoration: underline;
+      text-decoration-color: ${theme?.highlight};
+      text-underline-offset: 4px;
     }
   `
 );
 
-export const ToggleWrapper = styled('span')(css`
+export const Right = styled('div')(css`
   display: flex;
   align-items: center;
-  padding: 20px;
-  cursor: pointer;
-  user-select: none;
-
-  &:hover {
-    filter: drop-shadow(0 0 10px);
-    transition: 0.2s ease-in;
-  }
+  gap: 1.25rem;
 `);
+
+export const PostsLink = styled(NavLink)(
+  ({ theme }: { theme?: ThemeType }) => css`
+    font-size: 0.95rem;
+    color: ${theme?.muted};
+    text-decoration: none;
+
+    &:hover {
+      color: ${theme?.text};
+    }
+
+    &.active {
+      color: ${theme?.text};
+      text-decoration: underline;
+      text-decoration-color: ${theme?.highlight};
+      text-underline-offset: 4px;
+    }
+  `
+);
+
+export const ToggleButton = styled('button')(
+  ({ theme }: { theme?: ThemeType }) => css`
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    color: ${theme?.muted};
+    background: transparent;
+    border: 0;
+    border-radius: ${theme?.radiusSm ?? '6px'};
+    cursor: pointer;
+    transition:
+      color 0.18s ease,
+      background-color 0.18s ease;
+
+    &:hover {
+      color: ${theme?.text};
+      background-color: ${theme?.surfaceMuted};
+    }
+  `
+);

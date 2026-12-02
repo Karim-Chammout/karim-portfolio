@@ -1,28 +1,35 @@
 import { lazy } from 'react';
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useParams } from 'react-router-dom';
 
 import PageTemplate from './PageTemplate';
 
-const Splash = lazy(() => import('../pages/splash'));
-const Blog = lazy(() => import('../pages/blog'));
-const BlogDetails = lazy(() => import('../pages/blog/BlogDetails'));
-// const Projects = lazy(() => import('../pages/projects'));
-const About = lazy(() => import('../pages/about'));
-const Contact = lazy(() => import('../pages/contact'));
+const Home = lazy(() => import('../pages/home/Home'));
+const Posts = lazy(() => import('../pages/posts'));
+const Post = lazy(() => import('../pages/posts/Post'));
 const NotFound = lazy(() => import('../pages/notFound'));
+
+const LegacyPostRedirect = () => {
+  const { slug } = useParams<{ slug: string }>();
+
+  return <Navigate to={slug ? `/posts/${slug}` : '/posts'} replace />;
+};
 
 const Main = () => {
   return (
     <PageTemplate>
       <Routes>
-        <Route path="/" element={<Splash />} />
-        <Route path="/splash" element={<Splash />} />
-        <Route path="/blog" element={<Blog />} />
-        <Route path="/blog/:slug" element={<BlogDetails />} />
-        {/* Hide the "projects" page temporarily */}
-        {/* <Route path="/projects" element={<Projects />} /> */}
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
+        <Route path="/" element={<Home />} />
+        <Route path="/posts" element={<Posts />} />
+        <Route path="/posts/:slug" element={<Post />} />
+
+        {/* Old URLs still work */}
+        <Route path="/blog" element={<Navigate to="/posts" replace />} />
+        <Route path="/blog/:slug" element={<LegacyPostRedirect />} />
+        <Route path="/about" element={<Navigate to="/" replace />} />
+        <Route path="/contact" element={<Navigate to="/" replace />} />
+        <Route path="/projects" element={<Navigate to="/" replace />} />
+        <Route path="/splash" element={<Navigate to="/" replace />} />
+
         <Route path="*" element={<NotFound />} />
       </Routes>
     </PageTemplate>

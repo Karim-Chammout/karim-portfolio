@@ -7,9 +7,22 @@ interface ThemeContextType {
 
 export const ThemeContext = createContext<ThemeContextType>({} as ThemeContextType);
 
-export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+const getInitialTheme = () => {
   const savedTheme = localStorage.getItem('currentTheme');
-  const [selectedTheme, setSelectedTheme] = useState(savedTheme || 'dark');
+
+  if (savedTheme === 'light' || savedTheme === 'dark') {
+    return savedTheme;
+  }
+
+  if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: light)').matches) {
+    return 'light';
+  }
+
+  return 'dark';
+};
+
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+  const [selectedTheme, setSelectedTheme] = useState(getInitialTheme);
 
   const themeToggler = useCallback(() => {
     if (selectedTheme === 'dark') {
