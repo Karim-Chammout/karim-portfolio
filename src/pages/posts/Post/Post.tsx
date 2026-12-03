@@ -9,7 +9,7 @@ import { useParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 
 import sanityClient, { imgUrlFor } from '../../../client';
-import { formatDate } from '../../../utils/formatDate';
+import { formatDate, isSameDay } from '../../../utils/formatDate';
 import { isValidEmail } from '../../../utils/isValidEmail';
 import NotFound from '../../notFound';
 import { Post as PostData } from '../types';
@@ -93,6 +93,7 @@ const Post = () => {
   } = postData;
 
   const publishedDate = publishedAt ?? _createdAt;
+  const hasBeenUpdated = !isSameDay(publishedDate, _updatedAt);
   const imageUrl = mainImage ? imgUrlFor(mainImage).width(1600).auto('format').url() : undefined;
   const socialImageUrl = mainImage
     ? imgUrlFor(mainImage).width(1200).height(630).fit('max').auto('format').url()
@@ -189,10 +190,15 @@ const Post = () => {
         <Header>
           <Title>{title}</Title>
           <Meta>
-            {author.name} · {postCopy.publishedLabel}{' '}
-            <time dateTime={publishedDate}>{formatDate(publishedDate)}</time>
-            {' · '}
-            {postCopy.updatedLabel} <time dateTime={_updatedAt}>{formatDate(_updatedAt)}</time>
+            <span>
+              {postCopy.publishedLabel}{' '}
+              <time dateTime={publishedDate}>{formatDate(publishedDate)}</time>
+            </span>
+            {hasBeenUpdated && (
+              <span>
+                {postCopy.updatedLabel} <time dateTime={_updatedAt}>{formatDate(_updatedAt)}</time>
+              </span>
+            )}
           </Meta>
           {categories.length > 0 && (
             <Tags>

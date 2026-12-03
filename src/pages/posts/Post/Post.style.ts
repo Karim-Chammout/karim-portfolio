@@ -18,8 +18,10 @@ export const Title = styled('h1')(
   `
 );
 
-export const Meta = styled('p')(
+export const Meta = styled('div')(
   ({ theme }: { theme?: ThemeType }) => css`
+    display: flex;
+    flex-direction: column;
     color: ${theme?.muted};
     font-size: 0.9rem;
     margin-top: 0.75rem;
